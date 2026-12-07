@@ -4,7 +4,7 @@
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
+    # No "direnv: loading..." / "direnv: export +AR +AS ..." messages
+    silent = true;
   };
-
-  home.sessionVariables.DIRENV_LOG_FORMAT = "";
 }
