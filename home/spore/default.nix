@@ -9,6 +9,7 @@
     ./services
     ./shell
     ./packages.nix
+    ./xdg.nix
   ];
 
   home = {
@@ -20,6 +21,4 @@
     # Do NOT bump it on upgrades: read the release notes first.
     stateVersion = "26.05";
   };
-
-  xdg.enable = true;
 }
