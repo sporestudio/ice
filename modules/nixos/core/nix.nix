@@ -30,7 +30,7 @@
   programs.nh = {
     enable = true;
     # Where this repository is cloned on the machine
-    flake = "/home/${username}/dev/nix/ice";
+    flake = "/home/${username}/nixos-config/ice";
     clean = {
       enable = true;
       dates = "weekly";
