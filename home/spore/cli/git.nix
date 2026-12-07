@@ -4,10 +4,10 @@
     package = pkgs.gitFull;
 
     signing = {
-      format = "openpgp";
+      format = "ssh";
       # null: gpg picks the key matching user.email. To pin it, use the ID from
       # `gpg --list-secret-keys --keyid-format=long`.
-      key = null;
+      key = "/home/spore/.ssh/id_ed25519.pub";
       signByDefault = true;
     };
 
