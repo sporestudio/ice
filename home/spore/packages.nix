@@ -1,96 +1,58 @@
-{
-  pkgs,
-  self,
-  ...
-}: 
-
-{
-  imports = [
-    ./dev
-  ];
-
+# User packages that need no configuration. Programs with configuration get
+# their own file (cli/, gui/...); dev tools live in dev/.
+{pkgs, ...}: {
   home.packages = with pkgs; [
-    self.packages.${pkgs.system}.lightctl
-    self.packages.${pkgs.system}.networkctl
-    self.packages.${pkgs.system}.volumectl
-
-    act
-    amberol
+    # CLI utilities
     bc
-    beekeeper-studio
-    brave
-    celluloid
-    cloudflared
-    dbmate
-    discord
-    du-dust
     duf
+    dust
     fd
-    ffmpeg-full
-    ffmpegthumbnailer
-    file
-    foliate
-    gcc
-    genact
-    ghostscript
-    gnumake
-    gobang
-    grim
-    grimblast
     grex
-    hoppscotch
-    imagemagick
-    imv
     jaq
     jq
-    just
-    killall
-    lazydocker
-    lefthook
-    libnotify
-    loupe
-    nodejs
-    obsidian
-    openssl
     ouch
     p7zip
-    pm2
-    pnpm
-    pocketbase
-    podman-compose
-    postman
-    pre-commit
-    prettierd
     procs
-    psmisc
-    psutils
-    pwvucontrol
-    redis
+    psmisc # killall, pstree, fuser
     ripgrep
     rsync
-    scc
     sd
-    slack
-    slurp
     speedtest-cli
-    swappy
-    syncthing
-    tdesktop
     trash-cli
-    tree
-    typst
     unrar
     unzip
-    upscayl
-    watchexec
-    wget
-    wf-recorder
-    wl-clipboard
-    wrk
     xh
-    youtube-music
     yq
-    yt-dlp
     zip
+
+    # System
+    libnotify
+    openssl
+    wl-clipboard
+
+    # Media
+    ffmpeg-full
+    ffmpegthumbnailer
+    ghostscript
+    imagemagick
+    yt-dlp
+
+    # Documents
+    typst
+
+    # Desktop apps
+    amberol
+    beekeeper-studio
+    celluloid
+    discord
+    foliate
+    hoppscotch
+    obsidian
+    postman
+    pwvucontrol
+    slack
+    telegram-desktop
+    upscayl
+    pear-desktop # YouTube Music (formerly youtube-music)
   ];
 }

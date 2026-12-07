@@ -1,19 +1,13 @@
-{
-  pkgs,
-  config,
-  ...
-}: 
-
-{
+{pkgs, ...}: {
   programs.git = {
     enable = true;
     package = pkgs.gitFull;
 
-    userName = "spore";
-    userEmail = "jrodcas@proton.me";
-
     signing = {
-      key = config.programs.gpg.settings.default-key;
+      format = "openpgp";
+      # null: gpg picks the key matching user.email. To pin it, use the ID from
+      # `gpg --list-secret-keys --keyid-format=long`.
+      key = null;
       signByDefault = true;
     };
 
@@ -22,7 +16,21 @@
       skipSmudge = true;
     };
 
-    extraConfig = {
+    ignores = [
+      "*~"
+      "*.swp"
+      "result"
+      "result-*"
+      ".direnv"
+      "node_modules"
+    ];
+
+    settings = {
+      user = {
+        name = "spore";
+        email = "jrodcas@proton.me";
+      };
+
       credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
 
       init.defaultBranch = "main";
@@ -37,7 +45,7 @@
       };
 
       merge = {
-        conflictstyle = "diff3";
+        conflictstyle = "zdiff3";
         stat = "true";
       };
 
@@ -51,13 +59,5 @@
         autoupdate = true;
       };
     };
-
-    ignores = [
-      "*~"
-      "*.swp"
-      "*result*"
-      ".direnv"
-      "node_modules"
-    ];
   };
 }

@@ -1,7 +1,8 @@
+# Loads each project's devShell when you cd into it (`use flake` in .envrc).
+# Fish integration is always on.
 {
   programs.direnv = {
     enable = true;
-    enableFishIntegration = true;
     nix-direnv.enable = true;
   };
 

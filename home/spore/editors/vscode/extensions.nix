@@ -1,15 +1,14 @@
-{
-    pkgs, 
-    ...
-}: 
-
-{
-  programs.vscode = {
+{pkgs, ...}: {
+  programs.vscodium = {
+    # Lets you also install extensions from the UI (not reproducible)
     mutableExtensionsDir = true;
+    # pkgs.vscode-marketplace comes from nix-vscode-extensions (see overlays/)
     profiles.default.extensions = with pkgs.vscode-marketplace; [
       alefragnani.project-manager
       astro-build.astro-vscode
       bradlc.vscode-tailwindcss
+      catppuccin.catppuccin-vsc
+      catppuccin.catppuccin-vsc-icons
       cardinal90.multi-cursor-case-preserve
       charliermarsh.ruff
       christian-kohler.npm-intellisense

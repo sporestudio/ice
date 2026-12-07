@@ -1,9 +1,7 @@
+# Replaces cd: `cd foo` jumps to the most used directory matching "foo".
 {
   programs.zoxide = {
     enable = true;
-    enableZshIntegration = true;
-    options = [
-      "--cmd cd"
-    ];
+    options = ["--cmd cd"];
   };
 }

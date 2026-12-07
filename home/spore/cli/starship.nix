@@ -31,7 +31,7 @@
         deleted_style = "bold red";
         disabled = false;
       };
-      
+
       aws.symbol = "aws ";
       bun.symbol = "bun ";
       c.symbol = "C ";

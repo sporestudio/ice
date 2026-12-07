@@ -2,17 +2,21 @@
   config,
   pkgs,
   ...
-}: 
-
-{
-  programs.go = rec {
+}: let
+  goPath = "${config.home.homeDirectory}/.go";
+in {
+  programs.go = {
     enable = true;
-    goPath = ".go";
-    goBin = "${goPath}/bin";
+    env = {
+      GOPATH = goPath;
+      GOBIN = "${goPath}/bin";
+    };
   };
 
   home = {
     packages = with pkgs; [
+      delve
+      go-tools # staticcheck
       gofumpt
       goimports-reviser
       golangci-lint
@@ -20,13 +24,11 @@
       gomodifytags
       gopls
       gotests
-      go-tools # staticcheck
       gotools # goimports
-      delve
       impl
       revive
     ];
 
-    sessionPath = ["${config.home.homeDirectory}/${config.programs.go.goBin}"];
+    sessionPath = ["${goPath}/bin"];
   };
 }
