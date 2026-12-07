@@ -1,13 +1,15 @@
-{ 
-    pkgs, 
-    ... 
-}: 
-
+# VSCodium (VSCode without Microsoft telemetry). programs.vscodium writes to
+# its own paths (~/.vscode-oss, ~/.config/VSCodium).
 {
-    programs.vscode = {
-        enable = true;
-        package = pkgs.vscodium.override {
-            commandLineArgs = "--password-store=gnome-libsecret;"
-        };
-    };
+  imports = [
+    ./extensions.nix
+    ./settings.nix
+  ];
+
+  programs.vscodium = {
+    enable = true;
+
+    # argv.json: keep credentials (GitHub, extensions) in the GNOME keyring
+    argvSettings.password-store = "gnome-libsecret";
+  };
 }
