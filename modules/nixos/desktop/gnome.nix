@@ -1,15 +1,32 @@
-{ pkgs, ... }:
-
+# System side of GNOME. The user side (extensions, keybindings, appearance)
+# lives in home/<user>/desktop/gnome.nix, through dconf.
 {
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
-  services.xserver.xkb.layout = "es";
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  options.ice.desktop.gnome.enable = lib.mkEnableOption "the GNOME desktop";
 
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-tour
-  ];
+  config = lib.mkIf config.ice.desktop.gnome.enable {
+    ice.desktop.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    gnome-tweaks
-  ];
+    services = {
+      displayManager.gdm.enable = true;
+      desktopManager.gnome.enable = true;
+
+      # Needed by the AppIndicator extension (tray icons of Discord, Slack...)
+      udev.packages = [pkgs.gnome-settings-daemon];
+    };
+
+    environment.gnome.excludePackages = with pkgs; [
+      epiphany # Brave is the browser
+      gnome-tour
+    ];
+
+    environment.systemPackages = with pkgs; [
+      dconf-editor # find the dconf keys to put in home/<user>/desktop/gnome.nix
+      gnome-tweaks
+    ];
+  };
 }

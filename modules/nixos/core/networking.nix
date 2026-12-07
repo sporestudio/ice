@@ -1,5 +1,7 @@
-{
-  networking.networkmanager.enable = true;
-
-  networking.firewall.enable = true;
+{hostname, ...}: {
+  networking = {
+    hostName = hostname;
+    networkmanager.enable = true;
+    firewall.enable = true;
+  };
 }

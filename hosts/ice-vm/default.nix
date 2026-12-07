@@ -1,17 +1,24 @@
+# VirtualBox VM used to develop and test this configuration.
+#
+# A host only says *what* the machine has; *how* each feature is configured
+# lives in modules/nixos.
 {
   imports = [
     ./hardware-configuration.nix
-
-    ../../modules/nixos/base.nix
-    ../../modules/nixos/networking.nix
-    ../../modules/nixos/users.nix
-    ../../modules/nixos/development.nix
-    ../../modules/nixos/gnome.nix
   ];
 
-  networking.hostName = "nixos";
+  ice = {
+    desktop.gnome.enable = true;
+    development.enable = true;
+    virtualisation.docker.enable = true;
 
-  time.timeZone = "Europe/Madrid";
+    # Real hardware only:
+    # hardware.bluetooth.enable = true;
+    # hardware.printing.enable = true;
+    # hardware.firmware.enable = true;
+  };
 
+  # Release this machine was first installed with. Do NOT bump it on upgrades:
+  # https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion
   system.stateVersion = "26.05";
 }

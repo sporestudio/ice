@@ -1,27 +1,17 @@
-{ pkgs, ... }:
-
 {
-  boot.loader.systemd-boot.enable = true;
+  boot = {
+    loader = {
+      systemd-boot = {
+        enable = true;
+        # Keeps /boot from filling up with old generations
+        configurationLimit = 10;
+        # Editing kernel params at boot allows getting a root shell
+        editor = false;
+      };
+      efi.canTouchEfiVariables = true;
+      timeout = 3;
+    };
 
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  environment.systemPackages = with pkgs; [
-    vim
-    curl
-    wget
-    git
-    htop
-    tree
-    file
-    neovim
-  ];
-
-  console.keyMap = "es";
-
-  i18n.defaultLocale = "es_ES.UTF-8";
+    tmp.cleanOnBoot = true;
+  };
 }
