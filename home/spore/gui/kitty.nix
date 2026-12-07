@@ -37,7 +37,7 @@
       window_resize_step_lines = 1;
       draw_minimal_borders = "yes";
       # "no": on GNOME, without decorations the window cannot be moved or closed with the mouse
-      hide_window_decorations = "no";
+      hide_window_decorations = "yes";
       inactive_text_alpha = "0.8";
       placement_strategy = "center";
       resize_in_steps = "no";
