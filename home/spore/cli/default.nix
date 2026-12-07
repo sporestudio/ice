@@ -7,6 +7,7 @@
     ./eza.nix
     ./fastfetch.nix
     ./fzf.nix
+    ./gh.nix
     ./git.nix
     ./gpg.nix
     ./ssh.nix
