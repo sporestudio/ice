@@ -5,6 +5,7 @@
     # pkgs.vscode-marketplace comes from nix-vscode-extensions (see overlays/)
     profiles.default.extensions = with pkgs.vscode-marketplace; [
       alefragnani.project-manager
+      anthropic.claude-code
       astro-build.astro-vscode
       bradlc.vscode-tailwindcss
       catppuccin.catppuccin-vsc
