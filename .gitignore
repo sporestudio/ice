@@ -1,5 +1,6 @@
-# ignore all dotfiles
-*.
+# nix build outputs
+result
+result-*
 
-# include gitignore
-!.gitignore
+# direnv cache
+.direnv/
