@@ -20,6 +20,11 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # PhotoCraft (Photoshop clone in Rust), packaged by its own flake.
+    # No nixpkgs follows: it needs a newer Rust than nixos-26.05 may ship,
+    # so it keeps the nixpkgs its authors test with.
+    photocraft.url = "github:storytold/photocraft";
   };
 
   outputs = {nixpkgs, ...} @ inputs: let
