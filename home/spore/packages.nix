@@ -1,6 +1,10 @@
 # User packages that need no configuration. Programs with configuration get
 # their own file (cli/, gui/...); dev tools live in dev/.
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   home.packages = with pkgs; [
     # CLI utilities
     bc
@@ -54,5 +58,8 @@
     telegram-desktop
     upscayl
     pear-desktop # YouTube Music (formerly youtube-music)
+
+    # From flake inputs
+    inputs.photocraft.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }
