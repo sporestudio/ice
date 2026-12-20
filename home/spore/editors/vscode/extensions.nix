@@ -36,6 +36,7 @@
       renesaarsoo.sql-formatter-vsc
       rust-lang.rust-analyzer
       svelte.svelte-vscode
+      vscodevim.vim
       tamasfe.even-better-toml
       usernamehw.errorlens
       yzhang.markdown-all-in-one
