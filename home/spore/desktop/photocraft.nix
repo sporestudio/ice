@@ -1,6 +1,7 @@
-# PhotoCraft, installed the way its docs describe: the package from its own
-# flake in environment.systemPackages. Desktop and portal configuration
-# (their "host responsibilities") come from the GNOME module.
+# PhotoCraft, from the project's own flake, installed for the user.
+# Its docs use environment.systemPackages; home.packages installs the same
+# package, following the repo rule that user tools belong to Home Manager.
+# Desktop and portal configuration come from the GNOME modules.
 {
   config,
   inputs,
@@ -11,7 +12,7 @@
   options.ice.desktop.photocraft.enable = lib.mkEnableOption "PhotoCraft";
 
   config = lib.mkIf config.ice.desktop.photocraft.enable {
-    environment.systemPackages = [
+    home.packages = [
       inputs.photocraft.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };

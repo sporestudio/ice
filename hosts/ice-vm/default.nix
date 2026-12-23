@@ -9,7 +9,6 @@
 
   ice = {
     desktop.gnome.enable = true;
-    desktop.photocraft.enable = true;
     development.enable = true;
     virtualisation.docker.enable = true;
 
