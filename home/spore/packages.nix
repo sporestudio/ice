@@ -54,6 +54,5 @@
     telegram-desktop
     upscayl
     pear-desktop # YouTube Music (formerly youtube-music)
-    photocraft # from its own flake, see overlays/
   ];
 }
