@@ -12,6 +12,11 @@
     ./xdg.nix
   ];
 
+  # Optional user features (options declared in ./desktop, ../../modules/home...)
+  ice = {
+    desktop.photocraft.enable = true;
+  };
+
   home = {
     inherit username;
     homeDirectory = "/home/${username}";
